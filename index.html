@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- EDIT JUDUL DI SINI -->
+  <title>For Widya ❤️</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     OVERLAY: HALAMAN 1 — PEMBUKA
+═══════════════════════════════════════════ -->
+<div id="page-intro" class="overlay-page">
+  <canvas id="stars-canvas"></canvas>
+  <div id="hearts-bg"></div>
+  <div class="intro-inner">
+    <p class="intro-tagline">Ada seseorang yang sangat spesial...</p>
+    <button id="btn-enter" class="btn-pill hidden">Klik di sini ❤️</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     OVERLAY: HALAMAN 2 — KEJUTAN NAMA
+═══════════════════════════════════════════ -->
+<div id="page-reveal" class="overlay-page" style="display:none">
+  <div id="hearts-reveal"></div>
+  <div class="reveal-inner">
+    <!-- EDIT NAMA DI SINI (atau lewat CONFIG di script.js) -->
+    <h1 class="reveal-name" id="reveal-name">Widya ❤️</h1>
+    <p class="reveal-sub">Website ini dibuat khusus untukmu.</p>
+    <button id="btn-to-main" class="btn-pill btn-outline">Lihat Semuanya ↓</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     KONTEN UTAMA (muncul setelah overlay selesai)
+═══════════════════════════════════════════ -->
+<main id="main-content" style="display:none">
+
+  <!-- ─── HERO SECTION ─── -->
+  <section class="hero-section">
+    <canvas id="hero-stars"></canvas>
+    <div class="hero-hearts" id="hero-hearts"></div>
+    <div class="hero-text">
+      <!-- EDIT NAMA DI SINI -->
+      <h1 class="hero-title">Untuk Widya ❤️</h1>
+      <p class="hero-sub">Sebuah hadiah kecil yang dibuat dengan hati.</p>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll ke bawah</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: TENTANG KAMU ─── -->
+  <section class="section sec-about" id="sec-about">
+    <div class="container">
+      <div class="section-badge reveal-up">tentang kamu</div>
+      <h2 class="section-title reveal-up">Tentang Kamu ❤️</h2>
+
+      <!-- EDIT TEKS TENTANG KAMU DI SINI -->
+      <div class="about-card reveal-up">
+        <div class="about-icon">🌸</div>
+        <p class="about-text">
+          Ada banyak hal yang membuatmu spesial. Cara kamu tersenyum, cara kamu berbicara,
+          dan semua hal kecil tentangmu membuat kehadiranmu begitu berarti.
+        </p>
+      </div>
+
+      <div class="traits-grid">
+        <!-- EDIT KARTU SIFAT DI SINI -->
+        <div class="trait-card reveal-up">
+          <span class="trait-icon">✨</span>
+          <p>Senyummu selalu bisa menerangi hari-hariku yang kelabu.</p>
+        </div>
+        <div class="trait-card reveal-up">
+          <span class="trait-icon">💫</span>
+          <p>Caramu tertawa adalah suara favoritku di dunia ini.</p>
+        </div>
+        <div class="trait-card reveal-up">
+          <span class="trait-icon">🌙</span>
+          <p>Kehadiranmu selalu memberiku kenyamanan yang tak tergantikan.</p>
+        </div>
+        <div class="trait-card reveal-up">
+          <span class="trait-icon">❤️</span>
+          <p>Kamu adalah salah satu hal terbaik yang pernah terjadi padaku.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: KENANGAN ─── -->
+  <section class="section sec-memories" id="sec-memories">
+    <div class="container">
+      <div class="section-badge reveal-up">kenangan kita</div>
+      <h2 class="section-title reveal-up">Kenangan Kita 📸</h2>
+
+      <div class="timeline">
+
+        <!-- EDIT KENANGAN 1 DI SINI -->
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot">❤️</div>
+          <div class="timeline-card">
+            <div class="memory-photo">
+              <!-- EDIT FOTO DI SINI: ganti src dengan path foto kamu -->
+              <!-- <img src="assets/images/memory1.jpg" alt="Kenangan 1"> -->
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#c97b8a,#7b5ea7)">
+                <span>📸 Foto 1</span>
+              </div>
+            </div>
+            <div class="memory-info">
+              <h3 class="memory-title">Pertama Kali Bertemu</h3>
+              <!-- EDIT TANGGAL DI SINI -->
+              <p class="memory-date">📅 [Tanggal Pertemuan Pertama]</p>
+              <!-- EDIT DESKRIPSI DI SINI -->
+              <p class="memory-desc">Hari yang tidak akan pernah aku lupakan. Saat pertama kali melihatmu, ada sesuatu yang berbeda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT KENANGAN 2 DI SINI -->
+        <div class="timeline-item reveal-right">
+          <div class="timeline-dot">💕</div>
+          <div class="timeline-card">
+            <div class="memory-photo">
+              <!-- <img src="assets/images/memory2.jpg" alt="Kenangan 2"> -->
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#7b5ea7,#4a6fa5)">
+                <span>📸 Foto 2</span>
+              </div>
+            </div>
+            <div class="memory-info">
+              <h3 class="memory-title">Momen Spesial Kita</h3>
+              <p class="memory-date">📅 [Tanggal Momen]</p>
+              <p class="memory-desc">Setiap momen bersamamu selalu terasa berbeda dan menjadi kenangan yang indah.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT KENANGAN 3 DI SINI -->
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot">💖</div>
+          <div class="timeline-card">
+            <div class="memory-photo">
+              <!-- <img src="assets/images/memory3.jpg" alt="Kenangan 3"> -->
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#4a6fa5,#c97b8a)">
+                <span>📸 Foto 3</span>
+              </div>
+            </div>
+            <div class="memory-info">
+              <h3 class="memory-title">Kenangan Terbaik</h3>
+              <p class="memory-date">📅 [Tanggal Kenangan]</p>
+              <p class="memory-desc">Ini adalah salah satu momen yang paling aku syukuri. Bersamamu selalu menjadi tempat ternyaman.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: GALERI FOTO ─── -->
+  <section class="section sec-gallery" id="sec-gallery">
+    <div class="container">
+      <div class="section-badge reveal-up">galeri</div>
+      <h2 class="section-title reveal-up">Foto Kita 🖼️</h2>
+
+      <div class="gallery-grid">
+        <!-- EDIT FOTO GALERI DI SINI: ganti div placeholder dengan <img src="..."> -->
+        <div class="gallery-item reveal-up">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery1.jpg" alt="Foto 1"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#c97b8a,#e8a4b4)"><span>📸</span></div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-up" style="--delay:0.1s">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery2.jpg" alt="Foto 2"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#7b5ea7,#c97b8a)"><span>📸</span></div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-up" style="--delay:0.2s">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery3.jpg" alt="Foto 3"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#4a6fa5,#7b5ea7)"><span>📸</span></div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-up" style="--delay:0.3s">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery4.jpg" alt="Foto 4"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#e8a4b4,#4a6fa5)"><span>📸</span></div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-up" style="--delay:0.4s">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery5.jpg" alt="Foto 5"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#c97b8a,#4a6fa5)"><span>📸</span></div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-up" style="--delay:0.5s">
+          <div class="gallery-photo">
+            <!-- <img src="assets/images/gallery6.jpg" alt="Foto 6"> -->
+            <div class="photo-placeholder gp" style="background:linear-gradient(135deg,#f0c080,#c97b8a)"><span>📸</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: PESAN SPESIAL ─── -->
+  <section class="section sec-letter" id="sec-letter">
+    <div class="container">
+      <div class="section-badge reveal-up">pesan spesial</div>
+      <h2 class="section-title reveal-up">Ada Pesanku 💌</h2>
+      <p class="section-desc reveal-up">Tekan tombol di bawah untuk membaca pesanku untukmu.</p>
+      <div class="reveal-up">
+        <button id="btn-open-letter" class="btn-pill">Buka Pesanku 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: INTERAKTIF ─── -->
+  <section class="section sec-interactive" id="sec-interactive">
+    <div class="container">
+      <div class="section-badge reveal-up">untuk kamu</div>
+      <h2 class="section-title reveal-up">Setiap Klik, Sebuah Rasa 💓</h2>
+      <div id="random-message-box" class="random-msg-box reveal-up">
+        <p id="random-msg-text">Tekan tombol di bawah ❤️</p>
+      </div>
+      <div class="reveal-up">
+        <button id="btn-random" class="btn-pill btn-pulse">Klik Aku ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION: FINAL ─── -->
+  <section class="section sec-final" id="sec-final">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="container final-inner">
+      <div id="final-question-block">
+        <h1 class="final-question reveal-up">Will You Stay With Me Forever? ❤️</h1>
+        <div class="final-btns reveal-up">
+          <button class="btn-answer" id="btn-yes" onclick="triggerFinalAnswer()">YES ❤️</button>
+        </div>
+      </div>
+      <div id="final-celebration" class="hidden">
+        <!-- EDIT NAMA DI SINI -->
+        <h1 class="celebration-title" id="celebration-title">I Love You, Widya ❤️</h1>
+        <p class="celebration-sub">Terima kasih sudah hadir dalam hidupku.</p>
+        <button class="btn-pill btn-outline" onclick="replayAll()">Ulangi Kejutan ❤️</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: SURAT CINTA
+═══════════════════════════════════════════ -->
+<div id="letter-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <!-- Amplop -->
+    <div id="envelope-anim" class="envelope-wrap">
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-content">💌</div>
+      </div>
+    </div>
+    <!-- Kertas Surat -->
+    <div id="letter-wrap" class="letter-wrap hidden">
+      <div class="letter-paper">
+        <p class="letter-greeting">Dengan sepenuh hati,</p>
+        <!-- Teks isi surat diketik via JS dari CONFIG.isi_surat di script.js -->
+        <p id="letter-body" class="letter-body"></p>
+        <p class="letter-sign">— Dari seseorang yang menyayangimu ❤️</p>
+      </div>
+      <button class="btn-close-modal" onclick="closeLetter()">✕ Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MUSIK PLAYER (opsional)
+═══════════════════════════════════════════ -->
+<!-- EDIT MUSIK DI SINI: ganti src dengan path file musik kamu -->
+<!--
+<audio id="bg-music" loop preload="none">
+  <source src="assets/music/romantic.mp3" type="audio/mpeg">
+</audio>
+-->
+<div id="music-btn" class="music-fab hidden" onclick="toggleMusic()" title="Putar Musik">
+  <span id="music-icon">🎵</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
